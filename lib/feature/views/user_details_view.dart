@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:future_provider_practice/feature/views/widgets/detail_row.dart';
 import '../provider/providers.dart';
 import '../state/control_state.dart';
 
@@ -24,7 +25,6 @@ class UserDetailsView extends ConsumerWidget {
       body: RefreshIndicator(
         onRefresh: () => ref.refresh(selectedUserDetailsProvider.future),
         child: userAsync.when(
-          // Lesson 3: Keeps previous user data visible while loading a newly selected user.
           skipLoadingOnReload: true,
           skipLoadingOnRefresh: true,
           data: (user) => ListView(
@@ -68,18 +68,18 @@ class UserDetailsView extends ConsumerWidget {
                         ],
                       ),
                       const Divider(height: 24),
-                      _DetailRow(label: 'User ID', value: '${user.id}'),
-                      _DetailRow(label: 'Email', value: user.email),
-                      _DetailRow(label: 'Phone', value: user.phone),
-                      _DetailRow(
+                      DetailRow(label: 'User ID', value: '${user.id}'),
+                      DetailRow(label: 'Email', value: user.email),
+                      DetailRow(label: 'Phone', value: user.phone),
+                      DetailRow(
                         label: 'Age / Gender',
                         value: '${user.age} / ${user.gender}',
                       ),
-                      _DetailRow(
+                      DetailRow(
                         label: 'Company',
                         value: '${user.companyTitle} at ${user.companyName}',
                       ),
-                      _DetailRow(
+                      DetailRow(
                         label: 'Location',
                         value: '${user.city}, ${user.country}',
                       ),
@@ -107,7 +107,6 @@ class UserDetailsView extends ConsumerWidget {
               const SizedBox(height: 16),
               Center(
                 child: FilledButton.icon(
-                  // Lesson 4: ref.invalidate() marks the provider dirty so it re-fetches.
                   onPressed: () => ref.invalidate(selectedUserDetailsProvider),
                   icon: const Icon(Icons.refresh),
                   label: const Text('Retry'),
@@ -121,29 +120,4 @@ class UserDetailsView extends ConsumerWidget {
   }
 }
 
-class _DetailRow extends StatelessWidget {
-  const _DetailRow({required this.label, required this.value});
 
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 110,
-            child: Text(
-              label,
-              style: const TextStyle(fontWeight: FontWeight.w600),
-            ),
-          ),
-          Expanded(child: Text(value)),
-        ],
-      ),
-    );
-  }
-}

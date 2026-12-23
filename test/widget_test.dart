@@ -55,8 +55,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          dummyApiClientProvider.overrideWithValue(
-            DummyApiClient(httpClient: mockHttp),
+          HomeProvider.overrideWithValue(
+            ApiClient(httpClient: mockHttp),
           ),
         ],
         child: const FutureProviderPracticeApp(),

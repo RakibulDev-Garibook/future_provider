@@ -3,9 +3,8 @@ import 'dart:convert';
 import 'package:future_provider_practice/core/app_urls.dart';
 import 'package:http/http.dart' as http;
 
-/// HTTP client for the DummyJSON users API.
-class DummyApiClient {
-  DummyApiClient({http.Client? httpClient})
+class ApiClient {
+  ApiClient({http.Client? httpClient})
       : _httpClient = httpClient ?? http.Client();
 
   final http.Client _httpClient;

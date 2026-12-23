@@ -1,25 +1,24 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Holds interactive selection state for the user details page.
-class LessonControlState {
-  const LessonControlState({
+class HomeControlState {
+  const HomeControlState({
     this.selectedUserId = 1,
   });
 
   final int selectedUserId;
 
-  LessonControlState copyWith({
+  HomeControlState copyWith({
     int? selectedUserId,
   }) {
-    return LessonControlState(
+    return HomeControlState(
       selectedUserId: selectedUserId ?? this.selectedUserId,
     );
   }
 }
 
-class LessonControlNotifier extends Notifier<LessonControlState> {
+class LessonControlNotifier extends Notifier<HomeControlState> {
   @override
-  LessonControlState build() => const LessonControlState();
+  HomeControlState build() => const HomeControlState();
 
   void selectUser(int userId) {
     state = state.copyWith(selectedUserId: userId);
@@ -27,6 +26,6 @@ class LessonControlNotifier extends Notifier<LessonControlState> {
 }
 
 final lessonControlProvider =
-    NotifierProvider<LessonControlNotifier, LessonControlState>(
+    NotifierProvider<LessonControlNotifier, HomeControlState>(
   LessonControlNotifier.new,
 );

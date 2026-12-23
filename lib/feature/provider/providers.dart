@@ -4,19 +4,17 @@ import 'package:future_provider_practice/feature/model/user_model.dart';
 import 'package:future_provider_practice/feature/repository/api_repository.dart';
 import 'package:future_provider_practice/feature/state/control_state.dart';
 
-/// Singleton HTTP client provider for DummyJSON API.
-final dummyApiClientProvider = Provider<DummyApiClient>((ref) {
-  return DummyApiClient();
+final HomeProvider = Provider<ApiClient>((ref) {
+  return ApiClient();
 });
 
-/// Repository provider wrapping [DummyApiClient].
-final dummyApiRepositoryProvider = Provider<DummyApiRepository>((ref) {
-  return DummyApiRepository(ref.watch(dummyApiClientProvider));
+final ApiRepositoryProvider = Provider<ApiRepository>((ref) {
+  return ApiRepository(ref.watch(HomeProvider));
 });
 
 final usersListFutureProvider = FutureProvider<List<DummyUser>>(
   (ref) async {
-    final repo = ref.watch(dummyApiRepositoryProvider);
+    final repo = ref.watch(ApiRepositoryProvider);
     return repo.fetchUsers();
   },
   retry: (retryCount, error) {
@@ -30,7 +28,7 @@ final selectedUserDetailsProvider = FutureProvider<DummyUser>(
     final userId = ref.watch(
       lessonControlProvider.select((s) => s.selectedUserId),
     );
-    final repo = ref.watch(dummyApiRepositoryProvider);
+    final repo = ref.watch(ApiRepositoryProvider);
     return repo.fetchUserById(userId);
   },
   retry: (retryCount, error) {
